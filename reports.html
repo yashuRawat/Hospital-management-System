@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports & Export{% endblock %}
+{% block content %}
+<div class="row g-3">
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-procedures me-2 text-primary"></i>Patients Report</div>
+      <div class="card-body">
+        <p class="text-muted">Export all patient records as CSV.</p>
+        <a href="{{ url_for('report_patients') }}" class="btn btn-outline-primary w-100">
+          <i class="fas fa-download me-1"></i>Export Patients CSV
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-user-md me-2 text-success"></i>Doctors Report</div>
+      <div class="card-body">
+        <p class="text-muted">Export all doctor records as CSV.</p>
+        <a href="{{ url_for('report_doctors') }}" class="btn btn-outline-success w-100">
+          <i class="fas fa-download me-1"></i>Export Doctors CSV
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-file-invoice-dollar me-2 text-warning"></i>Bills Report</div>
+      <div class="card-body">
+        <p class="text-muted">Export all billing records as CSV.</p>
+        <a href="{{ url_for('report_bills') }}" class="btn btn-outline-warning w-100">
+          <i class="fas fa-download me-1"></i>Export Bills CSV
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-boxes me-2 text-info"></i>Inventory Report</div>
+      <div class="card-body">
+        <p class="text-muted">Export inventory as CSV.</p>
+        <a href="{{ url_for('report_inventory') }}" class="btn btn-outline-info w-100">
+          <i class="fas fa-download me-1"></i>Export Inventory CSV
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-receipt me-2 text-secondary"></i>Patient Receipt</div>
+      <div class="card-body">
+        <p class="text-muted">Generate receipt for a patient.</p>
+        <form method="get" action="" id="receipt-form">
+          <div class="input-group">
+            <input class="form-control" id="receipt-pid" placeholder="Patient ID" type="number"/>
+            <button class="btn btn-outline-secondary" type="button"
+              onclick="window.location='/reports/receipt/'+document.getElementById('receipt-pid').value">
+              <i class="fas fa-file-alt"></i> Generate
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-exclamation-triangle me-2 text-danger"></i>Low Stock Report</div>
+      <div class="card-body">
+        <p class="text-muted">Generate low stock alert report.</p>
+        <a href="{{ url_for('report_lowstock') }}" class="btn btn-outline-danger w-100">
+          <i class="fas fa-file-alt me-1"></i>Generate Low Stock Report
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

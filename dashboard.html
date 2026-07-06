@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — City HMS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="fas fa-procedures"></i></div>
+      <div>
+        <div class="stat-value">{{ total_patients }}</div>
+        <div class="stat-label">Total Patients</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="fas fa-user-md"></i></div>
+      <div>
+        <div class="stat-value">{{ total_doctors }}</div>
+        <div class="stat-label">Doctors</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+      <div>
+        <div class="stat-value">{{ total_staff }}</div>
+        <div class="stat-label">Staff Members</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon orange"><i class="fas fa-calendar-check"></i></div>
+      <div>
+        <div class="stat-value">{{ total_appointments }}</div>
+        <div class="stat-label">Appointments</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon teal"><i class="fas fa-coins"></i></div>
+      <div>
+        <div class="stat-value">Rs.{{ "{:,.0f}".format(total_revenue) }}</div>
+        <div class="stat-label">Revenue Collected</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon red"><i class="fas fa-file-invoice-dollar"></i></div>
+      <div>
+        <div class="stat-value">Rs.{{ "{:,.0f}".format(unpaid) }}</div>
+        <div class="stat-label">Unpaid Bills</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon pink"><i class="fas fa-heartbeat"></i></div>
+      <div>
+        <div class="stat-value">{{ critical_count }}</div>
+        <div class="stat-label">Critical Patients</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon cyan"><i class="fas fa-exclamation-triangle"></i></div>
+      <div>
+        <div class="stat-value">{{ low_stock_count }}</div>
+        <div class="stat-label">Low Stock Items</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tables Row -->
+<div class="row g-3 mb-4">
+  <!-- Recent Patients -->
+  <div class="col-12 col-lg-7">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-procedures me-2 text-primary"></i>Recent Patients</span>
+        <a href="{{ url_for('patients') }}" class="btn btn-sm btn-outline-primary">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Blood</th><th>Ward</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in recent_patients %}
+            <tr onclick="window.location='{{ url_for('patient_detail', pid=p[0]) }}'" style="cursor:pointer">
+              <td>#{{ p[0] }}</td>
+              <td><strong>{{ p[1] }}</strong></td>
+              <td><span class="badge bg-secondary">{{ p[6] }}</span></td>
+              <td>{{ p[9] }}</td>
+              <td>
+                {% if p[10] and p[10]|lower in ['cardiac','cancer','stroke','icu','critical','coma'] %}
+                  <span class="badge badge-critical">Critical</span>
+                {% else %}
+                  <span class="badge bg-success">Stable</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted">No patients yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Appointments -->
+  <div class="col-12 col-lg-5">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-calendar-check me-2 text-success"></i>Recent Appointments</span>
+        <a href="{{ url_for('appointments') }}" class="btn btn-sm btn-outline-success">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th></tr></thead>
+          <tbody>
+            {% for a in recent_appointments %}
+            <tr>
+              <td>P#{{ a[1] }}</td>
+              <td>D#{{ a[2] }}</td>
+              <td>{{ a[3] }} {{ a[4] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="text-center text-muted">No appointments yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Low Stock -->
+{% if low_stock_items %}
+<div class="card">
+  <div class="card-header">
+    <i class="fas fa-exclamation-triangle me-2 text-warning"></i>Low Stock Alert
+  </div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead><tr><th>Item</th><th>Category</th><th>Qty</th><th>Reorder At</th><th>Supplier</th></tr></thead>
+      <tbody>
+        {% for item in low_stock_items %}
+        <tr>
+          <td>{{ item[1] }}</td>
+          <td>{{ item[2] }}</td>
+          <td><span class="badge badge-low">{{ item[3] }}</span></td>
+          <td>{{ item[6] }}</td>
+          <td>{{ item[5] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

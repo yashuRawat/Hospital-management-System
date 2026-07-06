@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Rooms{% endblock %}
+{% block page_title %}Room Management{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4><i class="fas fa-bed me-2"></i>Rooms</h4>
+  <a href="{{ url_for('add_room_route') }}" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add Room</a>
+</div>
+<div class="row g-3">
+  {% for r in rooms %}
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Room {{ r[1] }}</strong>
+        <span class="badge {% if r[5] %}badge-clean{% else %}badge-dirty{% endif %}">
+          {% if r[5] %}Clean{% else %}Dirty{% endif %}
+        </span>
+      </div>
+      <div class="card-body">
+        <div class="detail-row"><span class="detail-label">Type</span><span class="detail-value">{{ r[2] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Floor</span><span class="detail-value">{{ r[4] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Capacity</span><span class="detail-value">{{ r[3] }} beds</span></div>
+        {% if not r[5] %}
+        <a href="{{ url_for('mark_room_clean', room_no=r[1]) }}" class="btn btn-sm btn-outline-success mt-2">
+          <i class="fas fa-broom me-1"></i>Mark Clean
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12"><div class="card"><div class="card-body text-center text-muted">No rooms added yet.</div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

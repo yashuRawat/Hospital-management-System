@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Records — {{ patient[1] }}{% endblock %}
+{% block page_title %}Medical Records{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4>Records — {{ patient[1] }}</h4>
+  <a href="{{ url_for('records') }}" class="btn btn-outline-secondary btn-sm"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+{% if records %}
+  {% for r in records %}
+  <div class="card mb-3">
+    <div class="card-header d-flex justify-content-between">
+      <span><i class="fas fa-notes-medical me-2"></i>Record #{{ r[0] }} — {{ r[8] }}</span>
+      <span class="text-muted">Doctor ID: {{ r[2] }}</span>
+    </div>
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-6"><strong>Symptoms:</strong><p>{{ r[3] }}</p></div>
+        <div class="col-md-6"><strong>Treatment:</strong><p>{{ r[4] }}</p></div>
+        <div class="col-md-6"><strong>Follow-up:</strong><p>{{ r[6] or 'Not scheduled' }}</p></div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card"><div class="card-body text-center text-muted py-5">No medical records for this patient.</div></div>
+{% endif %}
+{% endblock %}

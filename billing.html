@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block page_title %}Billing{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4><i class="fas fa-file-invoice-dollar me-2"></i>Billing</h4>
+  <a href="{{ url_for('add_bill_route') }}" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add Bill</a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="stat-card"><div class="stat-icon teal"><i class="fas fa-coins"></i></div><div><div class="stat-value">Rs.{{ "{:,.0f}".format(total) }}</div><div class="stat-label">Total Billed</div></div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="stat-icon green"><i class="fas fa-check-circle"></i></div><div><div class="stat-value">Rs.{{ "{:,.0f}".format(paid) }}</div><div class="stat-label">Collected</div></div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="stat-icon red"><i class="fas fa-exclamation-circle"></i></div><div><div class="stat-value">Rs.{{ "{:,.0f}".format(due) }}</div><div class="stat-label">Outstanding</div></div></div></div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>ID</th><th>Patient</th><th>Description</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for b in bills %}
+        <tr>
+          <td>#{{ b[0] }}</td>
+          <td>Patient #{{ b[1] }}</td>
+          <td>{{ b[3] }}</td>
+          <td>Rs.{{ "{:,.2f}".format(b[2]) }}</td>
+          <td>
+            {% if b[4] == 'Paid' %}<span class="badge badge-paid">Paid</span>
+            {% else %}<span class="badge badge-unpaid">Unpaid</span>{% endif %}
+          </td>
+          <td>{{ b[5] }}</td>
+          <td>
+            {% if b[4] == 'Unpaid' %}
+            <form method="post" action="{{ url_for('pay_bill', bid=b[0]) }}" class="d-inline">
+              <select name="payment_type" class="form-select form-select-sm d-inline w-auto">
+                <option>Cash</option><option>Card</option><option>Insurance</option>
+              </select>
+              <button class="btn btn-sm btn-success ms-1">Pay</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No bills yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

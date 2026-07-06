@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block page_title %}Inventory{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4><i class="fas fa-boxes me-2"></i>Inventory</h4>
+  <a href="{{ url_for('add_inventory_route') }}" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add Item</a>
+</div>
+{% if low_stock %}
+<div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-2"></i><strong>{{ low_stock|length }} item(s)</strong> are running low on stock!</div>
+{% endif %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>ID</th><th>Item</th><th>Category</th><th>Qty</th><th>Unit Price</th><th>Total Value</th><th>Supplier</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+        <tr class="{% if item[3] <= item[6] %}table-warning{% endif %}">
+          <td>#{{ item[0] }}</td>
+          <td><strong>{{ item[1] }}</strong>{% if item[3] <= item[6] %} <span class="badge badge-low">Low</span>{% endif %}</td>
+          <td>{{ item[2] }}</td>
+          <td>{{ item[3] }}</td>
+          <td>Rs.{{ "{:,.2f}".format(item[4]) }}</td>
+          <td>Rs.{{ "{:,.2f}".format(item[3] * item[4]) }}</td>
+          <td>{{ item[5] }}</td>
+          <td>
+            <form method="post" action="{{ url_for('restock_item', item_id=item[0]) }}" class="d-inline d-flex gap-1">
+              <input class="form-control form-control-sm" name="amount" type="number" min="1" value="10" style="width:70px"/>
+              <button class="btn btn-sm btn-outline-success">Restock</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-muted py-4">No inventory items.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

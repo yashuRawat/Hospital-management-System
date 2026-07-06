@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block page_title %}Book Appointment{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h5 class="mb-4"><i class="fas fa-calendar-plus me-2 text-success"></i>Book Appointment</h5>
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Patient *</label>
+        <select class="form-select" name="patient_id" required>
+          <option value="">Select patient...</option>
+          {% for p in patients %}<option value="{{ p[0] }}">{{ p[1] }} (ID: {{ p[0] }})</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Doctor *</label>
+        <select class="form-select" name="doctor_id" required>
+          <option value="">Select doctor...</option>
+          {% for d in doctors %}<option value="{{ d[0] }}">Dr. {{ d[1] }} — {{ d[6] }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Date *</label><input class="form-control" name="date" type="date" required/></div>
+      <div class="col-md-6"><label class="form-label">Time *</label><input class="form-control" name="time" type="time" required/></div>
+      <div class="col-12"><label class="form-label">Reason *</label><input class="form-control" name="reason" required placeholder="e.g. Follow-up checkup"/></div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-success px-4"><i class="fas fa-save me-1"></i>Book</button>
+        <a href="{{ url_for('appointments') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

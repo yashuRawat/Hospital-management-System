@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Patient — {{ patient[1] }}{% endblock %}
+{% block page_title %}Patient Detail{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h4><i class="fas fa-procedures me-2"></i>{{ patient[1] }}</h4>
+  <a href="{{ url_for('patients') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="fas fa-arrow-left me-1"></i>Back
+  </a>
+</div>
+
+<div class="row g-3">
+  <!-- Patient Info -->
+  <div class="col-lg-5">
+    <div class="card mb-3">
+      <div class="card-header"><i class="fas fa-id-card me-2"></i>Patient Information</div>
+      <div class="card-body">
+        <div class="detail-row"><span class="detail-label">ID</span><span class="detail-value">#{{ patient[0] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Name</span><span class="detail-value">{{ patient[1] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Age</span><span class="detail-value">{{ patient[2] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Gender</span><span class="detail-value">{{ patient[4] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Contact</span><span class="detail-value">{{ patient[3] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Address</span><span class="detail-value">{{ patient[5] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Blood Type</span><span class="detail-value"><span class="badge bg-danger">{{ patient[6] }}</span></span></div>
+        <div class="detail-row"><span class="detail-label">Weight</span><span class="detail-value">{{ patient[7] }} kg</span></div>
+        <div class="detail-row"><span class="detail-label">Height</span><span class="detail-value">{{ patient[8] }} cm</span></div>
+        <div class="detail-row"><span class="detail-label">Ward</span><span class="detail-value"><span class="badge bg-primary">{{ patient[9] }}</span></span></div>
+        <div class="detail-row"><span class="detail-label">Diagnosis</span><span class="detail-value">{{ patient[10] }}</span></div>
+        <div class="detail-row"><span class="detail-label">Admitted</span><span class="detail-value">{{ patient[11] }}</span></div>
+      </div>
+    </div>
+
+    <!-- Update Diagnosis -->
+    <div class="card mb-3">
+      <div class="card-header"><i class="fas fa-edit me-2"></i>Update Diagnosis</div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('update_diagnosis', pid=patient[0]) }}">
+          <div class="mb-2">
+            <input class="form-control" name="diagnosis" value="{{ patient[10] }}" required/>
+          </div>
+          <button class="btn btn-warning btn-sm" type="submit">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Billing Summary -->
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+        <span><i class="fas fa-file-invoice-dollar me-2"></i>Billing Summary</span>
+        <a href="{{ url_for('add_bill_route') }}" class="btn btn-sm btn-outline-primary">Add Bill</a>
+      </div>
+      <div class="card-body">
+        <div class="detail-row"><span class="detail-label">Total Billed</span><span class="detail-value fw-bold">Rs.{{ "{:,.2f}".format(total) }}</span></div>
+        <div class="detail-row"><span class="detail-label">Paid</span><span class="detail-value text-success">Rs.{{ "{:,.2f}".format(paid) }}</span></div>
+        <div class="detail-row"><span class="detail-label">Balance Due</span><span class="detail-value text-danger">Rs.{{ "{:,.2f}".format(due) }}</span></div>
+        <div class="mt-3">
+          <a href="{{ url_for('report_receipt', pid=patient[0]) }}" class="btn btn-sm btn-outline-secondary">
+            <i class="fas fa-receipt me-1"></i>Generate Receipt
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <!-- Bills -->
+    <div class="card mb-3">
+      <div class="card-header"><i class="fas fa-receipt me-2"></i>Bills</div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>ID</th><th>Description</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody>
+            {% for b in bills %}
+            <tr>
+              <td>#{{ b[0] }}</td>
+              <td>{{ b[3] }}</td>
+              <td>Rs.{{ "{:,.2f}".format(b[2]) }}</td>
+              <td>
+                {% if b[4] == 'Paid' %}
+                  <span class="badge badge-paid">Paid</span>
+                {% else %}
+                  <span class="badge badge-unpaid">Unpaid</span>
+                {% endif %}
+              </td>
+              <td>{{ b[5] }}</td>
+              <td>
+                {% if b[4] == 'Unpaid' %}
+                <form method="post" action="{{ url_for('pay_bill', bid=b[0]) }}" class="d-inline">
+                  <input type="hidden" name="payment_type" value="Cash"/>
+                  <button class="btn btn-sm btn-success">Pay</button>
+                </form>
+                {% endif %}
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-muted">No bills.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="card mb-3">
+      <div class="card-header"><i class="fas fa-calendar-check me-2"></i>Appointments</div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th></tr></thead>
+          <tbody>
+            {% for a in appointments %}
+            <tr>
+              <td>D#{{ a[2] }}</td><td>{{ a[3] }}</td><td>{{ a[4] }}</td><td>{{ a[5] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">No appointments.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Medical Records -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-notes-medical me-2"></i>Medical Records</div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Date</th><th>Symptoms</th><th>Treatment</th><th>Follow-up</th></tr></thead>
+          <tbody>
+            {% for r in records %}
+            <tr>
+              <td>{{ r[8] }}</td><td>{{ r[3] }}</td><td>{{ r[4] }}</td><td>{{ r[6] or 'N/A' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">No records.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

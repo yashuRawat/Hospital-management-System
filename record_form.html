@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Add Medical Record{% endblock %}
+{% block page_title %}Add Medical Record{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h5 class="mb-4"><i class="fas fa-notes-medical me-2 text-info"></i>Add Medical Record</h5>
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Patient *</label>
+        <select class="form-select" name="patient_id" required>
+          <option value="">Select patient...</option>
+          {% for p in patients %}<option value="{{ p[0] }}">{{ p[1] }} (ID: {{ p[0] }})</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Doctor *</label>
+        <select class="form-select" name="doctor_id" required>
+          <option value="">Select doctor...</option>
+          {% for d in doctors %}<option value="{{ d[0] }}">Dr. {{ d[1] }} — {{ d[6] }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-12"><label class="form-label">Symptoms *</label><textarea class="form-control" name="symptoms" rows="2" required></textarea></div>
+      <div class="col-12"><label class="form-label">Treatment *</label><textarea class="form-control" name="treatment" rows="2" required></textarea></div>
+      <div class="col-md-6"><label class="form-label">Medicine 1</label><input class="form-control" name="medicine" placeholder="Medicine name"/></div>
+      <div class="col-md-6"><label class="form-label">Dosage 1</label><input class="form-control" name="dosage" placeholder="e.g. 500mg twice daily"/></div>
+      <div class="col-md-6"><label class="form-label">Medicine 2</label><input class="form-control" name="medicine" placeholder="Medicine name"/></div>
+      <div class="col-md-6"><label class="form-label">Dosage 2</label><input class="form-control" name="dosage" placeholder="e.g. 250mg once daily"/></div>
+      <div class="col-md-6"><label class="form-label">Follow-up Date</label><input class="form-control" name="followup" type="date"/></div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-info px-4 text-white"><i class="fas fa-save me-1"></i>Save Record</button>
+        <a href="{{ url_for('records') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

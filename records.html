@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Medical Records{% endblock %}
+{% block page_title %}Medical Records{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4><i class="fas fa-notes-medical me-2"></i>Medical Records</h4>
+  <a href="{{ url_for('add_record_route') }}" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add Record</a>
+</div>
+<div class="card">
+  <div class="card-body">
+    <p class="text-muted mb-3">Select a patient to view their medical records:</p>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead><tr><th>ID</th><th>Name</th><th>Ward</th><th>Diagnosis</th><th></th></tr></thead>
+        <tbody>
+          {% for p in patients %}
+          <tr>
+            <td>#{{ p[0] }}</td>
+            <td>{{ p[1] }}</td>
+            <td>{{ p[9] }}</td>
+            <td>{{ p[10] }}</td>
+            <td><a href="{{ url_for('patient_records', pid=p[0]) }}" class="btn btn-sm btn-outline-primary">View Records</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted">No patients found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
